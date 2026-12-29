@@ -29,13 +29,84 @@ Scanned 10 lines: 5 unique IPs, 7 failed-login events. Showing all.
 
 ## Install
 
+You need **Python 3.10 or newer** and **Git**. Check with `python --version`
+(on Linux/macOS it may be `python3`).
+
+### Option 1: pipx (easiest)
+
+[pipx](https://pipx.pypa.io) installs command-line tools in their own environment and puts
+`halo` on your PATH:
+
 ```
-git clone <your-repo-url> halo && cd halo
+pipx install git+https://github.com/Saintp3ter/halo.git
+```
+
+Upgrade later with `pipx upgrade halo`.
+
+### Option 2: clone and install
+
+**Linux / macOS**
+
+```bash
+git clone https://github.com/Saintp3ter/halo.git
+cd halo
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/Saintp3ter/halo.git
+cd halo
 python -m venv .venv
-.venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
-pip install -e .
-halo update                     # downloads the free databases and blocklists (~130 MB)
+.venv\Scripts\Activate.ps1
+pip install .
 ```
+
+If PowerShell refuses to run the activate script, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then try again.
+
+When you open a new terminal later, `cd halo` and activate the environment again before
+running `halo`.
+
+## Quick start
+
+**1. Download the data** (once, then about weekly). This is the only step that goes
+online; it fetches the free location databases and blocklists (about 130 MB the first time):
+
+```
+halo update
+```
+
+**2. Check it worked:**
+
+```
+halo status
+```
+
+**3. Look up an IP:**
+
+```
+halo ip 8.8.8.8
+```
+
+**4. Triage a log.** On a Linux server, SSH logins are in `/var/log/auth.log` (Debian/Ubuntu)
+or `/var/log/secure` (RHEL/Fedora). Reading them usually needs `sudo`, so copy one first:
+
+```bash
+sudo cp /var/log/auth.log ~/auth.log && sudo chown $USER ~/auth.log
+halo logs ~/auth.log --html report.html
+```
+
+Then open `report.html` in your browser. No server handy? Try the sample log in this repo:
+
+```
+halo logs samples/auth.log
+```
+
+Run `halo --help` or `halo logs --help` to see every option.
 
 ## Usage
 
